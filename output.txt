@@ -1,0 +1,15 @@
+Task 1: Login (Get OTP)
+Command: curl -X POST http://localhost:3000/auth/login -H "Content-Type: application/json" -d "{\"email\":\"singhshaurya403@gmail.com\",\"password\":\"password123\"}"
+Output: {"message":"OTP sent","loginSessionId":"zplfq"}
+
+Task 2: Verify OTP (Get Cookie)
+Command: curl -c cookies.txt -X POST http://localhost:3000/auth/verify-otp -H "Content-Type: application/json" -d "{\"loginSessionId\":\"zplfq\",\"otp\":\"981174\"}"
+Output: {"message":"OTP verified","sessionId":"zplfq"}
+
+Task 3: Exchange Session for Token (Get JWT)
+Command: curl -b cookies.txt -X POST http://localhost:3000/auth/token
+Output: {"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InNpbmdoc2hhdXJ5YTQwM0BnbWFpbC5jb20iLCJzZXNzaW9uSWQiOiJ6cGxmcSIsImlhdCI6MTc3MDgzMjE5MCwiZXhwIjoxNzcwODMzMDkwfQ.s_M8O3Gq8i2Q4TP2ut0AoF5kd3DViv0GjqyrT-Z3Zik","expires_in":900}
+
+Task 4: Access Protected Route (Get Flag)
+Command: curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InNpbmdoc2hhdXJ5YTQwM0BnbWFpbC5jb20iLCJzZXNzaW9uSWQiOiJ6cGxmcSIsImlhdCI6MTc3MDgzMjE5MCwiZXhwIjoxNzcwODMzMDkwfQ.s_M8O3Gq8i2Q4TP2ut0AoF5kd3DViv0GjqyrT-Z3Zik" http://localhost:3000/protected
+Output: {"message":"Access granted","user":{"email":"singhshaurya403@gmail.com","sessionId":"zplfq","iat":1770832190,"exp":1770833090},"success_flag":"FLAG-c2luZ2hzaGF1cnlhNDAzQGdtYWlsLmNvbV9DT01QTEVURURfQVNTSUdOTUVOVA=="}
